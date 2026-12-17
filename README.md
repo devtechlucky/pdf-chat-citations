@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PDF Citation Chat
 
-## Getting Started
+An AI-powered PDF question-and-answering web application built with **Next.js**, **TypeScript**, and the **Gemini API** (`gemini-3.5-flash-lite`), featuring clickable page citations, highlighted quotes, and smooth auto-scrolling.
 
-First, run the development server:
+## Live Demo
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Deployed App:** https://pdf-chat-citations.vercel.app/
+- **Repository:** https://github.com/devtechlucky/pdf-chat-citations
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Drag-and-Drop PDF Upload & Validation (`src/components/PdfDropzone.tsx`):** Supports uploading PDFs with file-type, size, and empty/non-text PDF checks.
+- **Client-Side Page Extraction (`src/lib/extractPdfText.ts`):** Uses `pdfjs-dist` to extract page-indexed text directly in the browser.
+- **Grounded Gemini Q&A Route (`src/app/api/chat/route.ts`):** Sends extracted page context to `gemini-3.5-flash-lite` using structured JSON output (`answer` plus `citations` containing `pageNumber` and `quote`), omitting citations when a question is outside the document.
+- **Interactive Citation Viewer (`src/app/page.tsx`, `src/components/PageViewer.tsx`):** Renders clickable `Page X` badges, clamps page navigation safely, highlights matching quotes in yellow, and scrolls smoothly to the cited passage.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
 
-## Learn More
+- **Framework:** Next.js (App Router, Turbopack), React, TypeScript
+- **PDF Parsing:** `pdfjs-dist`
+- **AI / LLM:** Google Gemini API (`gemini-3.5-flash-lite`)
+- **Package Manager & Hosting:** `pnpm`, Vercel
 
-To learn more about Next.js, take a look at the following resources:
+## Local Development
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Install dependencies:**
+   ```bash
+   pnpm install
